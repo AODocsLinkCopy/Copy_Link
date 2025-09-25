@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Copy Link</title>
+
+</head>
+<body>
+<script>
+function copyLink() {
+    // Retrieve the full encoded URL from the 'link' parameter
+    const url = new URL(window.location.href);
+    const encodedLink = url.searchParams.get('link');
+    const fullLink = decodeURIComponent(encodedLink); // Decode the link
+
+    // Copy the decoded full link to the clipboard
+    navigator.clipboard.writeText(fullLink).then(() => {
+        alert('Lien copié');
+        window.close();
+    }).catch(err => {
+        console.error('Erreur lors de la copie: ', err);
+    });
+}
+
+window.onload = copyLink;
+</script>
+</body>
+</html>
